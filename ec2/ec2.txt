@@ -942,6 +942,133 @@ Secrets Manager : if the application wants to have access to some sensitive info
 - we can automatically replicate secrets to another region.
 
 
+========================================================================================
+
+D: 30/11/2026
+
+
+IMDS : instance metadata service 
+
+v1 : Less secured : Possible "SSRF - server-side request forgery" attach
+v2 : we need a token to access metadata. 
+
+V1 test:
+
+curl http://169.254.169.254/latest/meta-data/ 
+
+v2 test: 
+
+v2 : we need to generate a token and we have to pass this token for every command. Every token comes with an expiration period. 
+
+
+curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600"
+
+AQAEADzbfPacvBvpiEbIbRuGvJYrP6tG6OYKAd2Zzp40JHcdO19hPA==
+
+
+TOKEN=$(curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+
+curl -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/hostname
+
+==================================
+
+Userdata: this helps to execute commands when an instance is launched for the first time. 
+- Userdata: execute commands as root user 
+- Script should not exceed 16 KB in size 
+- Output logs stored in /var/log/cloud-init-output.log 
+- AWS copies the user data to the below path, then executes : /var/lib/cloud/instances/<ins-id>/user-data.txt
+
+
+# : hash / Sharp : signals a command in most scripted languages. 
+! : Bang
+
+#!/bin/bash	: the absolute path to the bash executable file or command.
+
+#!/bin/bash
+dnf install httpd -y
+systemctl enable httpd --now
+echo "<h1>THis is my Usedatascript </h1>" >> /var/www/html/index.html
+
+==================================
+
+Elastic IP : EIP, or Elastic IP address, provides a dedicated constant IP address for our EC2 instance. 
+
+- Default EC2 instance behaviour is that if we perform stop and start, the public IP will change. 
+- If you perform an instance reboot, the public IP address won't change. It will remain the same. 
+
+Current Public IP :  
+http://3.108.53.139/
+
+stop and start
+
+http://43.204.229.17/
+
+
+EIP : http://15.252.50.101/.  stopped and started .. IP remained same.. 
+Monthly approx: 3.50 USD
+
+
+====================================================================
+
+Instance shutdown behaviour : what should happen to the EC2 instance in the console when we perform a restart operation at the instance operating system level? 
+
+Stop : Instance will stop and this is the default option.
+Terminate : Instance will terminate for an OS level shutdown.
+
+====================================================================
+
+Instance Stop protection : protect instances from accidental stop operations. 
+
+Instance Termination protection : protect instances from accidental Terminate operations. 
+
+- If you really want to terminate your EC2 instance, stop protection and termination protection both should be OFF/Disabled. 
+
+====================================================================
+
+Ec2 Instances has 4 status checks : 
+
+1. System Status check : Underlying hardware issues identified here.. Perform Stop/Start, this fixes most of the system status check issues.
+
+2. Instance Status Check : Identify the OS level operational issues.. First reboot the instance then identify the logs for potential operating system-level issues. 
+- Instance root volume replacement activity
+
+3. EBS Volume Status check : check connection and health of Attached EBS volumes. 
+
+4. Application Status check : We can monitor health of application running inside our ec2 instance..
+https://www.youtube.com/watch?v=dQCpdigsIak
+
+* Raise a ticket with AWS.
+
+====================================================================
+Placement groups : 
+
+Cluster Placement Group : Packs instances close together inside an Availability Zone for low-latency, high-throughput node-to-node communication.
+- All instances run in the same physical rack with the same network and power connection so we get ultra-low latency between these instances. 
+
+Partition Placement group : Spreads instances across logical partitions so that groups in one partition do not share hardware with groups in different partitions.
+- One partition's instances will have their own power connectivity and network connectivity. It won't share that with another partition's resources. 
+
+Spread Placement Group : Strictly places a small group of instances across distinct underlying hardware to reduce correlated failures.
+
+Precision Time Placement Group : Places instances on supported hardware with direct access to high-precision time sources in AWS infrastructure.
+- Financial systems, time-sensitive distributed systems
+- Accurate clock synchronization
+
+====================================================================
+
+Tenancy Option : 
+
+Shared tenancy : underlying hardware will be shared with multiple customers. 
+
+Dedicated Tenancy : underlying hardware will not be shared with any other customers. It is dedicatedly allocated to only one particular customer. 
+
+	Dedicated Instance : underlying hardware won't be shared with other customers but we don't get underlying hardware visibility. 
+	
+	Dedicated Host : underlying hardware won't be shared with other customers.. we get underlying hardware visibility. If we have any applications that require that licencing be applied at the hardware level for CPU cores or memory slots, then we can go with the dedicated host option. 
+
+
+
+
 
 
 
