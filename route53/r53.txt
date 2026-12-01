@@ -1,0 +1,129 @@
+
+
+DNS : DOmain Name system : it's like a phone book of the internet. This is responsible for translating human-readable domain names or fully qualified domain names (FQDN) into machine-readable IP addresses. 
+
+DNS will have 4 components primarily..
+
+DNS Resolver / Recusrsor : our query first hit this local DNS or our ISP DNS. 
+Root Nameservers : this directs the resolver to a specific TLD server. 
+TLD Nameservers : .com .org .in .net
+Authoritative Nameservers : the final source of truth that actually holds the actual website IP address. 
+
+
+Try google and cloudflair DNS servers configuration in your personal laptop.
+8.8.8.8
+8.8.4.4
+
+1.1.1.1
+1.0.0.1
+
+
+DNS port number is 53, Based on it AWS named its DNS service as Route53
+
+Domain Registrer : Namecheap, Godaddy, Bigrock, hostinger, Google DNS, AWS ROute53
+
+ICANN : internet Corporation for Assigned Names and Numbers:  This is a governing body for global internet policies. 
+IANA : operational department in ICANN : Internet Assigned Numbers Authority : 
+
+.com
+.edu
+.rocks
+.shop
+.app
+.airtel
+.aws
+
+
+domain name = Domain name
+
+HostedZone will cost us 0.50$/Month.. 
+
+- Public HostedZone : Works/resolves over internet..
+- Private HostedZone : Works/resolves within your network.. 
+
+When we create a hosted zone, automatically we get two records and we can't modify or delete these records: 
+
+1. NS record (name server record). These are the authoritative records that hold the actual domain mapping records. 
+
+Grab the 4 NS records we get, when we created a hostedzone.. Configure these at domain registrer.. 
+- It takes 24 hours when configured for the first time. 
+
+2. SOA : Start of Authority. This contains domain administrative details for the zone. It contains information like a serial number, refresh interval, and admin email. 
+
+----
+
+A Record : address record maps domain name directly to IPv4 address. 
+AAAA Record : maps domain name directly to an IPv6 address. 
+CNAME Record : canonical name: forward an alias domain to a primary domain name. 
+MX Record : directs email to the correct incoming email server. 
+TXT Record : TXT record, commonly used for domain ownership verifications and spam prevention record creations.
+Alias Record : Exclusive on AWS : 
+
+
+---
+
+We have ACM (Amazon Certificate Manager) service for SSL or TLS certificate generation but it won't support adding a certificate directly at the instance level. 
+
+Pre-req: create two records with our domain name mapping to an IP address. 
+
+awswithavinashreddy.com
+www.awswithavinashreddy.com
+
+13.203.207.186
+
+nslookup awswithavinashreddy.com
+nslookup www.awswithavinashreddy.com
+
+---
+
+install below packages
+
+sudo dnf install httpd -y
+sudo systemctl enable httpd --now
+
+sudo dnf install certbot mod_ssl python3-certbot-apache
+
+---
+
+/etc/httpd/conf.d/awswithavinashreddy-le-ssl.conf
+
+---
+
+Make sure to open https : 443 in your instance security group.
+
+---
+
+Deploying certificate
+Successfully deployed certificate for awswithavinashreddy.com to /etc/httpd/conf.d/awswithavinashreddy-le-ssl.conf
+Successfully deployed certificate for www.awswithavinashreddy.com to /etc/httpd/conf.d/awswithavinashreddy-le-ssl.conf
+
+Congratulations! You have successfully enabled HTTPS on https://awswithavinashreddy.com and https://www.awswithavinashreddy.com
+
+
+========================================================================
+
+ACM : Amazon Certificate Manager. This service helps us to generate SSL/TLS certificates within the AWS environment. We can map this certificate with AWS native services like load balancer, CloudFront, API Gateway, and so on. 
+
+
+
+sudo dnf install httpd -y
+sudo systemctl enable httpd --now
+cd /var/www/html/
+sudo vim index.html
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
