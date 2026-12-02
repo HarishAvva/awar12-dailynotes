@@ -111,10 +111,9 @@ sudo systemctl enable httpd --now
 cd /var/www/html/
 sudo vim index.html
 
+================================================================================
 
-
-
-
+If you are using the ACM service for certificate renewal, if you provide your ownership via DNS validation, AWS automatically renews the certificate for us. 
 
 
 

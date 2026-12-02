@@ -1,0 +1,59 @@
+VPC : virtual Private Cloud network : Networking service for our cloud workload 
+
+
+Default VPCs: all subnets are public subnets. By default all instances run in the default VPC get the internet and these instances can be accessible over the internet. 
+
+Custom VPC gives more control over the subnet and its internet settings. 
+
+IPv4 : 32 Bit : 2^32 : 4.3 Billion unique IPs
+IPv6 : 128 Bit : 2^128 : 340 unidecillion unique IPs
+
+Public IP : works over the internet. It's unique across the globe.. $$
+Private IP : works within the network. 
+
+
+ISP : Internet Service Provider : Airtel, Act, Excitel, sify, jio
+
+https://checkip.amazonaws.com/
+
+DHCP : Dynamic Host Configuration Protocol : It allocates an IP address to the devices added to the network. 
+
+DORA : Discover.. Offer.. Request.. Acknowledge.. 
+
+
+IPv4 has total 5 classes (Public + Private)
+
+Class A : 0 - 126		: 0.0.0.0		- 	126.255.255.255
+Class B : 128 - 191		: 128.0.0.0		- 	191.255.255.255
+Class C : 192 - 223		: 192.0.0.0		-	223.255.255.255
+
+Class D : 224 - 239		: 224.0.0.0		-	239.255.255.255
+Class E : 240 - 2255	: 240.0.0.0		-	255.255.255.255
+
+
+127.0.0.0 / localhost		- self reffering
+
+
+IPv4 32 bit.. ==> 8 bit . 8 bit . 8 bit . 8 bit
+
+2^8 = 256.. Calculation starts from 0 so 255. 
+
+----
+
+Class A : 10		: 10.0.0.0		- 	10.255.255.255
+Class B : 172		: 172.16.0.0	-	172.31.255.255
+Class C : 192		: 192.168.0.0	-	192.168.255.255
+
+
+
+
+
+
+
+
+
+
+
+
+
+
