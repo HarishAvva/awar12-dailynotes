@@ -9,7 +9,7 @@ IPv4 : 32 Bit : 2^32 : 4.3 Billion unique IPs
 IPv6 : 128 Bit : 2^128 : 340 unidecillion unique IPs
 
 Public IP : works over the internet. It's unique across the globe.. $$
-Private IP : works within the network. 
+Private IP : works within the network and unique with in the network. free
 
 
 ISP : Internet Service Provider : Airtel, Act, Excitel, sify, jio
@@ -27,8 +27,8 @@ Class A : 0 - 126		: 0.0.0.0		- 	126.255.255.255
 Class B : 128 - 191		: 128.0.0.0		- 	191.255.255.255
 Class C : 192 - 223		: 192.0.0.0		-	223.255.255.255
 
-Class D : 224 - 239		: 224.0.0.0		-	239.255.255.255
-Class E : 240 - 2255	: 240.0.0.0		-	255.255.255.255
+Class D : 224 - 239		: 224.0.0.0		-	239.255.255.255	- R&D / Multicasting
+Class E : 240 - 2255	: 240.0.0.0		-	255.255.255.255	- R&D
 
 
 127.0.0.0 / localhost		- self reffering
@@ -43,6 +43,182 @@ IPv4 32 bit.. ==> 8 bit . 8 bit . 8 bit . 8 bit
 Class A : 10		: 10.0.0.0		- 	10.255.255.255
 Class B : 172		: 172.16.0.0	-	172.31.255.255
 Class C : 192		: 192.168.0.0	-	192.168.255.255
+
+----
+
+D: 03/12/2026
+
+Network : group of interconnected devices that can communicate, or all those devices can communicate with each other.
+
+Host : a device part of a network that is consuming an IP address. 
+
+1. How many networks do you need? Ans: 1
+2. How many devices or hosts are you planning to add to that network? Ans: 50
+
+0-126
+
+Class A : N.H.H.H	: we can create 127 networks and each network supports "16 million" hosts.
+Class B : N.N.H.H	: we can create 16,000 networks and each network supports "65000" hosts.
+Class C : N.N.N.H	: we can create 2 million networks and each network supports "256" hosts.
+
+
+Class A:
+123.0.0.0
+123.0.0.1
+123.0.0.2
+123.0.0.3
+123.0.0.255
+123.1.0.0
+123.1.0.1
+123.1.0.2
+123.1.0.3
+123.1.0.255
+123.2.0.0
+123.2.0.255
+...
+...
+...
+123.(0-255).(0-255).(0-255)
+
+
+class B : 128.0.0.0		- 	191.255.255.255
+
+Network: 16,000
+128.0
+128.1
+128.2
+128.255
+129.0
+129.255
+...
+...
+191.0
+191.255
+
+Network : 135.5
+Host: 
+135.5.0.0
+135.5.0.1
+135.5.0.2
+135.5.0.255
+135.5.1.0
+135.5.1.1
+135.5.1.2
+135.5.(0-255).(0-255)
+
+Class C : 192.0.0.0		-	223.255.255.255
+
+Network: 
+192.0.0
+192.0.1
+192.0.2
+192.0.255
+192.1.0
+192.255.255
+193.0.0
+193.255.255
+...
+223.255.255
+
+Network:193.144.10 			==> Host: 256
+Host: 
+192.144.10.0
+192.144.10.1
+192.144.10.2
+...
+192.144.10.255
+
+
+========================================================================================
+
+
+IPv4 : 32 bit
+Computer can understand 0 and 1
+
+/32		: 32 - 32 = 0 = 2^0 = 1
+/31		: 32 - 31 = 1 = 2^1 = 2
+/30		: 32 - 30 = 2 = 2^2 = 4
+/29		: 32 - 29 = 3 = 2^3 = 8
+/28		: 32 - 28 = 4 = 2^4 = 16						--> Min CIDR our VPC Supports
+
+/24		: 32 - 24 = 8 = 2^8 = 256 IPs
+
+/22		: 32 - 22 = 10 = 2^10 = 1024 IPs
+
+/16		: 32 - 16 = 16 = 2^16 = 65536 IPs				--> Max a VPC CIDR supports is /16
+
+/0		: 32 - 0 = 32 = 2^32 = 4M+
+
+252.153.35.252/32
+
+
+So we cannot use all IP addresses which the subnet is providing us.
+In any network, including our home network, by default two IPs are reserved:
+1. The first IP represents the network IP.
+2. The last IP represents the broadcasting IP.
+
+Along with the above two IPs, three more IPs will be reserved by AWS:
+1. VPC router
+2. AWS DNS
+3. for future use
+
+So, Total 5 IPs will be reserved by AWS.. So now usable IPs count will change.. 
+
+/28		: 32 - 28 = 4 = 2^4 = 16 - 5 AWS Reserved = 11 Usable IPs
+/24		: 32 - 24 = 8 = 2^8 = 256 - 5 AWS Reserved = 251 Usable IPs
+/16		: 32 - 16 = 16 = 2^16 = 65536 - 5 AWS Reserved = 65531 Usable IPs
+
+
+
+20 IPs		: /27: 32 - 27 = 5 = 2^5 = 32 - 5 = 27 Usable IPs
+200 IPs		: /24 : 32 - 24 = 8 = 2^8 = 256 - 5 = 251 Usable IPs
+
+===============
+
+1. How big VPC we want for our network.?
+
+2. How many Subnets we need in our VPC.?
+	2.1 How many public subnets.? 
+	2.2 How many private subnets.?
+		2.2.1 Any Private subnet require internet.?
+		2.2.2 Any Private subnet does not require internet.?
+
+3. Any IPs we need to reserved for future usage.!
+
+Public Subnet : A subnet which is accessible over the internet (Load Balancer / JUMP Server).
+Private Subnet : no access to the internet or not accessible over direct internet. 
+
+====================================================================================
+
+1. How big VPC we want for our network.?
+Ans: 400		(/23 --> 512 IPs - 5 = 507 Usable IPs)
+
+Class A : 10.0.0.0/23
+Class B : 172.16.0.0/23		--> Choosed this
+Class C : 192.168.0.0/23
+
+
+2. How many Subnets we need in our VPC.?
+
+	2.1 How many public subnets.? 			(WEB - Load Balancer / JUMP)
+		CVPC-WEB-1A		: 
+		CVPC-WEB-1B		: 
+
+	2.2 How many private subnets.?
+	
+		2.2.1 Any Private subnet require internet.?		(APP --> Application Servers)
+		CVPC-APP-1A		:
+		CVPC-APP-1B		:
+		
+		2.2.2 Any Private subnet does not require internet.?	(DB --> Database Servers)
+		CVPC-DB-1A		:
+		CVPC-DB-1B		:
+
+3. Any IPs we need to reserved for future usage.!
+
+
+
+
 
 
 
