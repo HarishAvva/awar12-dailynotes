@@ -23,15 +23,15 @@ DORA : Discover.. Offer.. Request.. Acknowledge..
 
 IPv4 has total 5 classes (Public + Private)
 
-Class A : 0 - 126		: 0.0.0.0		- 	126.255.255.255
-Class B : 128 - 191		: 128.0.0.0		- 	191.255.255.255
-Class C : 192 - 223		: 192.0.0.0		-	223.255.255.255
+Class A : 0 - 126: 0.0.0.0- 	126.255.255.255
+Class B : 128 - 191: 128.0.0.0- 	191.255.255.255
+Class C : 192 - 223: 192.0.0.0-	223.255.255.255
 
-Class D : 224 - 239		: 224.0.0.0		-	239.255.255.255	- R&D / Multicasting
-Class E : 240 - 2255	: 240.0.0.0		-	255.255.255.255	- R&D
+Class D : 224 - 239: 224.0.0.0-	239.255.255.255	- R&D / Multicasting
+Class E : 240 - 2255	: 240.0.0.0-	255.255.255.255	- R&D
 
 
-127.0.0.0 / localhost		- self reffering
+127.0.0.0 / localhost- self reffering
 
 
 IPv4 32 bit.. ==> 8 bit . 8 bit . 8 bit . 8 bit
@@ -40,9 +40,9 @@ IPv4 32 bit.. ==> 8 bit . 8 bit . 8 bit . 8 bit
 
 ----
 
-Class A : 10		: 10.0.0.0		- 	10.255.255.255
-Class B : 172		: 172.16.0.0	-	172.31.255.255
-Class C : 192		: 192.168.0.0	-	192.168.255.255
+Class A : 10: 10.0.0.0- 	10.255.255.255
+Class B : 172: 172.16.0.0	-	172.31.255.255
+Class C : 192: 192.168.0.0	-	192.168.255.255
 
 ----
 
@@ -81,7 +81,7 @@ Class A:
 123.(0-255).(0-255).(0-255)
 
 
-class B : 128.0.0.0		- 	191.255.255.255
+class B : 128.0.0.0- 	191.255.255.255
 
 Network: 16,000
 128.0
@@ -106,7 +106,7 @@ Host:
 135.5.1.2
 135.5.(0-255).(0-255)
 
-Class C : 192.0.0.0		-	223.255.255.255
+Class C : 192.0.0.0-	223.255.255.255
 
 Network: 
 192.0.0
@@ -120,7 +120,7 @@ Network:
 ...
 223.255.255
 
-Network:193.144.10 			==> Host: 256
+Network:193.144.10 	==> Host: 256
 Host: 
 192.144.10.0
 192.144.10.1
@@ -135,19 +135,19 @@ Host:
 IPv4 : 32 bit
 Computer can understand 0 and 1
 
-/32		: 32 - 32 = 0 = 2^0 = 1
-/31		: 32 - 31 = 1 = 2^1 = 2
-/30		: 32 - 30 = 2 = 2^2 = 4
-/29		: 32 - 29 = 3 = 2^3 = 8
-/28		: 32 - 28 = 4 = 2^4 = 16						--> Min CIDR our VPC Supports
+/32: 32 - 32 = 0 = 2^0 = 1
+/31: 32 - 31 = 1 = 2^1 = 2
+/30: 32 - 30 = 2 = 2^2 = 4
+/29: 32 - 29 = 3 = 2^3 = 8
+/28: 32 - 28 = 4 = 2^4 = 16--> Min CIDR our VPC Supports
 
-/24		: 32 - 24 = 8 = 2^8 = 256 IPs
+/24: 32 - 24 = 8 = 2^8 = 256 IPs
 
-/22		: 32 - 22 = 10 = 2^10 = 1024 IPs
+/22: 32 - 22 = 10 = 2^10 = 1024 IPs
 
-/16		: 32 - 16 = 16 = 2^16 = 65536 IPs				--> Max a VPC CIDR supports is /16
+/16: 32 - 16 = 16 = 2^16 = 65536 IPs--> Max a VPC CIDR supports is /16
 
-/0		: 32 - 0 = 32 = 2^32 = 4M+
+/0: 32 - 0 = 32 = 2^32 = 4M+
 
 252.153.35.252/32
 
@@ -164,14 +164,14 @@ Along with the above two IPs, three more IPs will be reserved by AWS:
 
 So, Total 5 IPs will be reserved by AWS.. So now usable IPs count will change.. 
 
-/28		: 32 - 28 = 4 = 2^4 = 16 - 5 AWS Reserved = 11 Usable IPs
-/24		: 32 - 24 = 8 = 2^8 = 256 - 5 AWS Reserved = 251 Usable IPs
-/16		: 32 - 16 = 16 = 2^16 = 65536 - 5 AWS Reserved = 65531 Usable IPs
+/28: 32 - 28 = 4 = 2^4 = 16 - 5 AWS Reserved = 11 Usable IPs
+/24: 32 - 24 = 8 = 2^8 = 256 - 5 AWS Reserved = 251 Usable IPs
+/16: 32 - 16 = 16 = 2^16 = 65536 - 5 AWS Reserved = 65531 Usable IPs
 
 
 
-20 IPs		: /27: 32 - 27 = 5 = 2^5 = 32 - 5 = 27 Usable IPs
-200 IPs		: /24 : 32 - 24 = 8 = 2^8 = 256 - 5 = 251 Usable IPs
+20 IPs: /27: 32 - 27 = 5 = 2^5 = 32 - 5 = 27 Usable IPs
+200 IPs: /24 : 32 - 24 = 8 = 2^8 = 256 - 5 = 251 Usable IPs
 
 ===============
 
@@ -180,8 +180,8 @@ So, Total 5 IPs will be reserved by AWS.. So now usable IPs count will change..
 2. How many Subnets we need in our VPC.?
 	2.1 How many public subnets.? 
 	2.2 How many private subnets.?
-		2.2.1 Any Private subnet require internet.?
-		2.2.2 Any Private subnet does not require internet.?
+2.2.1 Any Private subnet require internet.?
+2.2.2 Any Private subnet does not require internet.?
 
 3. Any IPs we need to reserved for future usage.!
 
@@ -191,32 +191,149 @@ Private Subnet : no access to the internet or not accessible over direct interne
 ====================================================================================
 
 1. How big VPC we want for our network.?
-Ans: 400		(/23 --> 512 IPs - 5 = 507 Usable IPs)
+Ans: 400(/23 --> 512 IPs - 5 = 507 Usable IPs)
 
 Class A : 10.0.0.0/23
-Class B : 172.16.0.0/23		--> Choosed this
+Class B : 172.16.0.0/23--> Choosed this
 Class C : 192.168.0.0/23
 
 
 2. How many Subnets we need in our VPC.?
 
-	2.1 How many public subnets.? 			(WEB - Load Balancer / JUMP)
-		CVPC-WEB-1A		: 172.16.0.0/27
-		CVPC-WEB-1B		: 172.16.0.32/27
+	2.1 How many public subnets.? 	(WEB - Load Balancer / JUMP)
+CVPC-WEB-1A: 172.16.0.0/27
+CVPC-WEB-1B: 172.16.0.32/27
 
 	2.2 How many private subnets.?
 	
-		2.2.1 Any Private subnet require internet.?		(APP --> Application Servers)
-		CVPC-APP-1A		: 172.16.0.64/26
-		CVPC-APP-1B		: 172.16.0.128/26
-		
-		2.2.2 Any Private subnet does not require internet.?	(DB --> Database Servers)
-		CVPC-DB-1A		: 172.16.0.192/26
-		CVPC-DB-1B		: 172.16.1.0/26
+2.2.1 Any Private subnet require internet.?(APP --> Application Servers)
+CVPC-APP-1A: 172.16.0.64/26
+CVPC-APP-1B: 172.16.0.128/26
+
+2.2.2 Any Private subnet does not require internet.?	(DB --> Database Servers)
+CVPC-DB-1A: 172.16.0.192/26
+CVPC-DB-1B: 172.16.1.0/26
 
 3. Any IPs we need to reserved for future usage.!
 172.16.1.64/26
 172.16.1.128/25
+
+====================================================================================
+
+D: 04/12/2026
+
+
+Linux foundation: black friday sales: Dec 5th.. 
+KCNA - 50%
+
+
+step 1 : Create a VPC with the selected CIDR range.  
+CIDR: 172.16.0.0/23
+Name: custom-vpc
+
+When we create a VPC, automatically it will create three components:
+1. default security group
+2. default network ACL
+3. main route table
+
+Step 2 : create subnets within our custom VPC. 
+
+CVPC-WEB-1A: 172.16.0.0/27			: ap-south-1a
+CVPC-WEB-1B: 172.16.0.32/27			: ap-south-1b
+
+CVPC-APP-1A: 172.16.0.64/26			: ap-south-1a
+CVPC-APP-1B: 172.16.0.128/26		: ap-south-1b
+
+CVPC-DB-1A: 172.16.0.192/26			: ap-south-1a
+CVPC-DB-1B: 172.16.1.0/26			: ap-south-1b
+
+Step 3 : Create an IGW/Internet Gateway and attach it to the VPC (Custom VPC).
+- Only 1 IGW can be associated with 1 VPC.
+
+Step 4 : create route tables based on our application requirements. 
+
+Public-Route: 
+- create a route table, associate CVPC-WEB-1A & CVPC-WEB-1B to this route table
+- Add a route 0.0.0.0/0 via Internet Gateway
+
+Private-with-Internet:
+- create a route table, associate CVPC-APP-1A & CVPC-APP-1B to this route table
+- Need to add NAT Gateway (later)
+
+Private-without-Internet:
+- create a route table, associate CVPC-DB-1A & CVPC-DB-1B to this route table
+
+
+Step 5 : (optional) : Choose VPCs Public SUbnets, settings --> edit subnet settings --> "Enable auto-assign public IPv4 address" --> enable
+
+Step 6 : (optional) : Choose VPC, Edit VPC Settings --> "Enable DNS hostnames" 
+
+====================
+
+Testing custom VPC : 
+
+1. Launch an EC2 instance in a custom VPC public subnet. Will try to connect from my laptop. Once connected will verify internet status. 
+
+2. Launch an EC2 instance in a custom VPC private subnet. We'll try to connect from my laptop and obviously it fails. 
+- To connect to this private subnet instance, you first connect to the public subnet instance then connect to the private subnet instance. 
+- Copy your private subnet instance key pair to the public subnet instance. 
+
+============================================================
+
+Requirement : I need internet connectivity for my "private subnet" instances. 
+Why: Downloading patches, accessing internet-hosted data, or external endpoints. 
+
+NAT : Network Address Translator : NAT helps to provide internet to private subnet instances without exposing our resources directly over the internet. 
+
+Regional : AWS scales our NAT gateway across multiple availability zones. Even if one availability zone goes down, we don't get affected. 
+Zonal : NAT creates, in a specific availability zone, less high availability. We lose internet access if we face any issue with that specific AZ. 
+
+NAT Cost us for Every hour..
+
+====================
+
+We always enable logs on our VPCs. We can send logs to a CloudWatch Logs group.  
+- we can store logs in s3 buckets as well.
+- make sure to set retention period.
+
+====================
+
+
+Inbound : traffic coming into the subnet from outside 
+- Traffic coming from the internet to connect to your EC2 instance
+- Traffic coming from the internet to access your web page
+- Traffic from another subnet entering into our subnet 
+- Traffic from on-premise entering into the subnet 
+
+Outbound : traffic leaving your subnet..
+- Web server running in our subnet is responding back to the client
+- EC2 instance inside our subnet is accessing the internet, Google, FTP, and other protocols 
+- Traffic going out to the outer world 
+
+
+Security Groups are stateful.. You open a port in inbound rules. You do not need to open the same port in outbound. Still traffic will be delivered. 
+
+Network ACLs : network ACLs are stateless. We have to take care of inbound rules as well as outbound rules. 
+- Network ACLs work at the subnet level. 
+
+
+
+========================================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
