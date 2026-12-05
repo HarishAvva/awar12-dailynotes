@@ -313,27 +313,51 @@ Outbound : traffic leaving your subnet..
 
 Security Groups are stateful.. You open a port in inbound rules. You do not need to open the same port in outbound. Still traffic will be delivered. 
 
-Network ACLs : network ACLs are stateless. We have to take care of inbound rules as well as outbound rules. 
+- Security group only allows the traffic. There is no deny option in security groups.
+
+=====================================================================================================
+
+D: 05/12/2026
+
+Network ACLs - Access Control List : Network ACLs are stateless. 
+
+- NACL act as a firewall at the subnet level. One subnet can have multiple instances. 
 - Network ACLs work at the subnet level. 
+- As NACL is stateless we have to take care of inbound as well as outbound rules. 
+- Network ACL required ephemeral ports. 
+- Network ACL supports DENY as well. 
+
+- Lowest rule number will have highest priority. 
+
+Requirement : I want to deliver my website to the entire world except one network. 
 
 
+======================================
 
-========================================================================================================================
+Endpoints : we can access AWS's own services from EC2 instances without internet. 
 
-
-
-
-
-
+Gateway Endpoint : free, only data transfer cost applicable. Everything AWS manages. (S3, DynamoDB)
+Interface Endpoints : per our cost, data traffic flows over an ENI (Elastic Network Interface). We manage this. 
 
 
+s3.ap-south-1.amazonaws.com:443
 
+-------
 
+Connect to a private subnet EC2 instance securely using an instance endpoint. 
 
+1. Create a SG for Instance Endpoint
 
+Inbound : No need to open anything
+Outbound : SSH Port : 22 --> VPC CIDR Range : 172.16.0.0/23
 
+2. GO to EC2 Instance SG (which we are trying to connect over the instance endpoint)
 
+Inbound : Open port 22/ssh --> Endpoint-SG
 
+------
+
+For other endpoints, Open https in SG for Your entire VPC CIDR range. 
 
 
 
