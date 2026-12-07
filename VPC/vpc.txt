@@ -360,9 +360,82 @@ Inbound : Open port 22/ssh --> Endpoint-SG
 For other endpoints, Open https in SG for Your entire VPC CIDR range. 
 
 
+============================================================================================================
+
+D: 07/12/2026
+
+VPC peering : VPC peering helps to enable communication across multiple VPCs. 
+
+Requester VPC and Accepter VPC can be in same region in same account
+Requester VPC and Accepter VPC can be in other region in same account
+Requester VPC and Accepter VPC can be in same region in account-1 and account-2.
+Requester VPC and Accepter VPC can be in different regions in account-1 and account-2.
+
+
+- If requester VPC and acceptor VPC CIDR ranges are the same, we cannot create VPC peering. 
+- VPC peering is a non-transitive peering. 
+
+						Requester VPC				Accepter VPC
+ACC ID					992189742322				982424467695
+VPC ID					vpc-0ef24046b4a796d4e		vpc-02eff01081fa819f9
+CIDR Range				172.16.0.0/23				172.31.0.0/16
+Region					ap-south-1					us-east-1
 
 
 
+step 1 : in the requester VPC create a peering connection with all acceptor VPC info, i.e; region and account ID. 
+
+step 2 : switch to the acceptor account and accept the peering connection. 
+
+Step 3 : at requester VPC update the route table with acceptor CIDR range via peering ID. 
+
+Step 4 : at accepter VPC update the route table with requester CIDR range via peering ID. 
+
+to test the conneciton status across 2 instances
+- Ping
+- Telnet / openssh
+- SSH conenction test
+
+===================
+
+
+transit Gateway : helps to establish the connectivity between multiple VPCs. This will be helpful for a larger number of VPCs. It works in a hub-and-spoke model. 
+
+
+Trainings
+dev
+QA / Tetsing
+UAT
+Prod
+central logging
+central billing
+central network 	--> HUB
+
+
+Step 1 : create a TGW in the central networking account. 
+
+Step 2 : Using RAM (Resource Access Manager) service, share the TGW with other accounts. 
+2.1 Then switch to other acocunts and navigate to RAM service, Then accept the resource share.
+
+Step 3 : In central NW account, Create a TGW attachment with same/local account VPC. 
+
+Step 4 : In member account, create a TGW attachment with same account VPC.
+
+Step 5 : switch to Central NW account. Choose the shared transit gateway attachment and accept it. 
+
+Step 6 : edit member accounts' route table with central networking account VPC CIDR range. 
+
+Step 7 : edit central network VPC account route table with member account VPC CIDR range. 
+
+----
+
+if adding another aws acocunt to this transit gateway
+
+1. Pick the tgw and share with new account
+2. new acocunt has to accept it RAM.
+3. new account need to crete a TGW atatchment.
+4. Central NW account has to accept the attachment
+5. Update the route tqbles in both the accounts accordingly.
 
 
 
