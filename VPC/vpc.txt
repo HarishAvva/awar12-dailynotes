@@ -222,11 +222,6 @@ CVPC-DB-1B: 172.16.1.0/26
 
 D: 04/12/2026
 
-
-Linux foundation: black friday sales: Dec 5th.. 
-KCNA - 50%
-
-
 step 1 : Create a VPC with the selected CIDR range.  
 CIDR: 172.16.0.0/23
 Name: custom-vpc
@@ -436,6 +431,77 @@ if adding another aws acocunt to this transit gateway
 3. new account need to crete a TGW atatchment.
 4. Central NW account has to accept the attachment
 5. Update the route tqbles in both the accounts accordingly.
+
+
+====================================================================================================
+
+D: 08/12/2026
+
+Question: can we extend our existing VPC CIDR range? 
+
+1. If our existing VPC has any spare CIDR ranges, we can create a new subnet with the spare CIDR ranges and add it to the appropriate route table. 
+
+2. If the entire VPC is full and there is no spare CIDR range, you pick a CIDR range that is not colliding with the existing VPC CIDR range, then add at VPC level, then create subnets. 
+- All route tables update with the two CIDR ranges so VPC resources can communicate with each other. 
+
+-----
+
+VPN : virtual private network : 
+
+Site to site VPN : 
+
+Firewall devices : 
+- Sophos Firewall
+- palo alto
+- watchguard
+- Fortigate
+- Cisco Meraki
+- Dell SonicWall
+- Checkpoint
+- Yamaha
+- F5
+- Barracuda
+
+Step 1 : create a customer gateway CGW. While creating this step we need to provide our office firewall public IP address. 
+
+Step 2 : Create AWS End Virtual Private Gateway / VPGW.
+
+Step 3 : using Customer Gateway and Virtual Private Gateway, create a site-to-site VPN connection and download the configuration based on your organisation's firewall device manufacturer. 
+
+- Hand over this to the firewall team. They need to configure all these settings in the firewall device so the connection will establish automatically. 
+
+---
+
+We can purchase virtual firewall devices from AWS Marketplace. We need to subscribe then we can run it inside our custom VPC. 
+
+============================================================
+
+AWS Direct Connect : dedicated physical network connection, between AWS network and our corporate network. 
+This eliminates our traffic flow to AWS over the public internet. 
+
+============================================================
+
+IPv4 : To provide internet to private subnet EC2 instances in IPv4, we have a NAT Gateway. 
+IPv6 : to provide internet to a private subnet EC2 instance in IPv6, we have an "egress-only internet gateway".
+
+============================================================
+
+Explain about your VPC architecture. - Draw a diagram. 
+How many subnets do you have in your project? 
+How your Private subnet instances can access the internet. 
+How many endpoints are you using and what is the purpose of endpoints? 
+VPC peering and transit gateway 
+
+Task : Based on your create vpc, create an archiotectural diagram. (draw.io, Visio, excalidraw, lucid charts)
+
+
+
+
+
+
+
+
+
 
 
 
