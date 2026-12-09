@@ -1,0 +1,173 @@
+
+SaaS : Software as a Service : 
+PaaS : Platform as a service : RDS.. Hardware, base configuration : AWS.... Data taken care by customer.. 
+DaaS : Database as a service : RDS.. Hardware, base configuration : AWS.... Data taken care by customer.. 
+IaaS : Infrastructure as a Service : ec2 : underlying infra, aws responsible... OS level.. Customer responsible..
+
+=============================================================================================================
+
+
+RDS : Relational Database Service : data stores in a structured manner in tabular format with or using rows and columns. 
+
+--> CRUD : Create, Read, Update and Delete
+
+NoSQL : Non-Relational Databases : data stores unstructured or semi-structured data in flexible formats. It may be a document, key-value pair, graph, or JSON. 
+
+
+ON-Premises/own hardware : Hardware, OS, DB Installation, configuration, db backup..
+
+EC2 Instance Hosted DB : AWS Provides Hardware, OS.. Who takes care OS patching.? DB Installation.? DB Configuration.? DB backup.? DB HA.? DB FT.? : WE
+
+RDS : You choose the engine and version.. OS, OS patching, DB Configutation, DB Backup (snaposhots), DB HA / FT (MultiAZ), Read Replicas.. 
+
+=============================================================================================================
+
+RDS Supports 7 relational database engines..
+
+1. Amazon Aurora
+	1.1 Aurora MySQL-compatible edition, 
+	1.2 Aurora Postgres SQL-compatible edition 
+2. MySql 			: 3306 		: Mysql workbench
+3. Microsoft SQL 	: 1433		: SSMS - SQL Server Management Studio 
+4. MariaDB 			: 3306		: MySQL Workbench 
+5. Oracle DB 		: 1521		: SQL developer or Toad 
+6. Postgres SQL 	: 5432		: PGAdmin 
+7. IBM DB2 			: 50001		: IBM Enterprise Tool 
+
+DBeaver 
+
+================================================================================================
+
+Always follow the best recommended method: 
+
+- Create a VPC DB subnet group with designated subnets created for running a database workload. 
+- Chooose DB Subnets and create a DB Subnet group for CustomVPC to run our DB specifically in desired subnets.
+
+---------
+
+Create a dedicated security group for our RDS. 
+
+MySQL-SG : 3306 : JUMP-Server-SG / APP-Server-Sg
+
+
+----------
+
+We don't create resources or databases with the most recent versions until and unless it is tagged as LTS (long-term support). We always follow the n-1 mechanism. 
+
+EOL : end of life. We cannot use it anymore. 
+EOS : end of support. The service provider won't patch the software. He won't help us to fix the bugs. 
+Extended Support : provider provides support for end-of-support versions as well, on an additional-cost basis.
+
+----------
+
+mysql
+full configuration
+free tier
+Single-AZ DB instance deployment (1 instance)
+Engine version: MySQL 8.4.13
+DB instance identifier : avizlabs
+Master username: admin 
+Master password: Avinash12345
+Instance type : t4g.micro
+Storage type: gp3
+Allocated storage: 20 GiB
+Enable storage autoscaling: Yes/No 
+Virtual private cloud (VPC): CustomVPC
+DB subnet group: cvpc-db-sngrp
+Public access: NO
+Existing VPC security groups: RDS-Mysql-SG
+Enhanced Monitoring: Enable
+
+
+
+Enable storage autoscaling: Yes/No : AWS automatically adds more storage when our RDS runs out of space or storage. 
+--> 5 GB (or) 10% of existing storage.. Picks which ever is higher..
+
+----
+
+To get connected to a private subnet-hosted RDS, Connection options: 
+
+Option 1 - Linux Jump : Connect to jump server, install MySQL client, and connect. 
+Option 2 - Windows Jump:  Connect to Jump Server install MySQL Workbench. In that Windows Jump Server then connect.
+Option 3 - create a VPC environment in CloudShell and connect to RDS. 
+Option 4 - Install MySQL Workbench on your laptop. Connect to RDS via jump server using the Connect TCP/IP over SSH feature. 
+
+username: admin
+Password : Avinash12345
+Endpoint : avizlabs.chggu4icev4n.ap-south-1.rds.amazonaws.com
+
+We can create a CNAME for this endpoint. 
+avizlabs.chggu4icev4n.ap-south-1.rds.amazonaws.com - CNAME - rds.awswithavinashreddy.com
+
+
+mysql -h rds.awswithavinashreddy.com -u admin -P 3306 -p
+
+
+SHOW DATABASES;
+
+• information_schema. Contains read-only metadata about the database server, such as database names, tables, column data types, and access privileges.
+• mysql. Stores core MySQL system tables, user accounts, privileges, and RDS-specific stored procedures (e.g., mysql.rds_kill, mysql.rds_set_configuration). Note that AWS restricts direct write access to most tables in this schema.
+• performance_schema. Captures low-level server execution metrics for monitoring query performance and resource usage (enabled by default on most modern RDS instance classes, though disabled on very small micro instances unless turned on).
+• sys. Provides a collection of views, functions, and procedures that summarize performance_schema data into a human-readable format for easier troubleshooting.
+
+
+CREATE DATABASE mystudentsdb;
+
+USE mystudentsdb;
+
+CREATE TABLE users ( id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100),
+age INT
+);
+
+DESC users;
+
+INSERT INTO users (name, age) VALUES ('Avinash', '36');
+INSERT INTO users (name, age) VALUES ('Anudeep', '34');
+INSERT INTO users (name, age) VALUES ('Aravind', '32');
+
+SELECT * FROM users;
+SELECT * FROM users LIMIT 2;
+SELECT * FROM users WHERE age > 33;
+SELECT * FROM users WHERE age < 33;
+SELECT * FROM users WHERE id = 1;
+
+UPDATE users SET age = 35 WHERE id = '1';
+
+DELETE FROM users WHERE id = '3';
+DELETE FROM users WHERE name = 'Avinash';
+TRUNCATE TABLE users;
+DROP DATABASE mystudentsdb;
+
+-----
+
+SELECT user, host FROM mysql.user;				--> shows all the existing users.
+
+CREATE USER 'avinash'@'%' IDENTIFIED BY 'Avinash12345';
+
+GRANT SELECT, INSERT on mystudentsdb.* TO 'avinash'@'%';
+
+FLUSH PRIVILEGES;
+
+exit;
+
+---
+
+login as avinash and verify his access:
+
+mysql -h rds.awswithavinashreddy.com -u avinash -P 3306 -p
+
+USE mystudentsdb;
+
+UPDATE users SET age = 35 WHERE id = '1';		--> Observe the output.
+
+=========================================================================================================
+
+
+
+
+
+
+
+
+
