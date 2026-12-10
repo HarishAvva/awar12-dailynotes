@@ -163,6 +163,89 @@ UPDATE users SET age = 35 WHERE id = '1';		--> Observe the output.
 
 =========================================================================================================
 
+D: 10/12/2026
+
+
+MySQL
+Full configuration
+Dev/Test 					(grade out in a free account.)
+Multi-AZ DB instance deployment (2 instances)
+name: rdslabs
+m username: dbadmin
+Pwd: Avinash12345
+
+
+Backup : AWS uses snapshots to take a backup of our RDS instance. It happens based on two things:
+1. Based on the backup window
+2. When AWS detected any major modifications on the cluster
+
+
+---------------------
+
+Single AZ DB Instance Deployment (1 Instance) :  creates a single DB instance without any standby instances. This step provides 99.5% uptime but no data redundancy. 
+
+Multi-AZ DB Instance Deployment (2 Instances) : creates a primary DB instance with a "non-readable standby instance" in another availability zone. This step provides 99.95% uptime and redundancy across AZs. 
+Cost: x2
+
+Multi-AZ DB Cluster Deployment (3 Instances) : creates a primary DB instance with "two readable standbys" in separate availability zones. This setup provides 99.95% uptime and redundancy across multiple availability zones. 
+Cost: x3
+- Increased read capacity and reduced write latency 
+
+Tick the box when rebooting to retart and switch over to standby copy.. 
+
+
+nslookup rdslabs.chc66g4wq10o.ap-south-1.rds.amazonaws.com
+10.0.133.41 --> 1a range
+
+nslookup rdslabs.chc66g4wq10o.ap-south-1.rds.amazonaws.com
+Address:  10.0.157.228		--> 1b range
+
+
+---------------------
+
+
+Gmail : 
+signup --> first name, lanstname, ph numner, pwd.. --> DB store --> write
+signin --> id and pwd --> checks db stored info --> allow ogin 
+reset pwd --> write
+
+
+Assume we just have one database and we are performing a lot of read operations and fewer write operations. 
+
+--> ReadReplica : replica copy of primary database.. 
+- This replica copy supports only read-only operations not write operations. 
+- This replica copy can be in any other region also. 
+
+
+
+role: Instance
+
+replica endpoint : rdslabs-replica.chc66g4wq10o.ap-south-1.rds.amazonaws.com			
+
+--> Check does it support write operation.?
+--> If we perform anything in primary, is it reflecting here.? 
+- We can promote our read replica to an individual standby copy if required. 
+- Once we complete the promotion there is no option to re-establish the replication with the same copy again. 
+- If you need a replica copy you better create another read replica from the primary. 
+
+
+INSERT INTO users (name, age) VALUES ('Aravind3', '32');
+
+
+===================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
