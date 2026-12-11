@@ -234,22 +234,67 @@ INSERT INTO users (name, age) VALUES ('Aravind3', '32');
 
 ===================================================================================================
 
+Parameter group : in regular on-premise installed MySQL configurations or stored in a file named my.cnf, if its Postgres (PostgreSQL) configuration file saves as postgresql.conf. 
+
+Dynamic : dynamic parameters apply immediately. 
+Static Values : static parameters required a database reboot. 
+
+======================================================
+
+D: 11/12/2026
+
+Amazon Aurora
+	Aurora MySQL-compatible edition --> MySQL Engine
+	Aurora Postgres SQL-compatible edition --> Postgres SQL Engine
+
+- Aurora has serverless capabilities. (ACU : Aurora capacity unit : 1 ACU equals 2 GB RAM)
+- We can define minimum ACUs and maximum ACUs for our database. It scales automatically based on the load. 
+
+- If we choose Aurora Database, AWS maintains six copies of our data across different availability zones. (6 way replicastion across 3 AZs)
+- Aurora supports up to 15 replicas. 
+- Supports automatic monitoring with a failover option. 
+
+---------
+
+You are developing an application for one of the school or college lab environments. Students use the database for a maximum of 24 to 48 hours. Once the lab is completed you have to use the same database with another college or school or with another set of students. 
+
+Backtracking : backtracking supports a maximum 72-hour window only. Using backtracking we can get our database to one of the previous states. 
+
+---------
+
+Snapshot : snapshot is nothing but a backup copy of our database. Generally a snapshot happens based on two things:
+1. Based on the backup window we configure on the DB cluster.
+2. If we are planning to perform any major modifications on our database, it automatically takes a snapshot.
+
+Setup backup retention period : to delete backup copies automatically after certain days. 
+Min: 1 Day.. Max: 35 Days..
+
+--> Pick the latest snapshot and initialise the restoration. 
+--> PITR : point-in-time recovery: AWS automatically backs up data. We can choose the time frame to get a new copy of our database. 
+
+** RDS and most of AWS services don't support in-place restoration. 
+
+- We are going to get a complete brand-new copy with all the data from the selected time frame / snapshot creation time. 
+
+----------
 
 
+10:03		--> 4 DBs
+
+10:06 		--> 5 DBs.. 
 
 
+10:07 Snapshot created --> DB and student info..
 
 
+--------
 
+Backtracking & RDS Proxy.. Blue and Green Deployment.. 
 
-
-
-
-
-
-
-
-
+https://youtu.be/OmwutfPSdd4?si=UIageb2YLK25CWDy
+https://youtu.be/Mko0C7oQQAw?si=yGNO2QeUkuKBja_x
+https://youtu.be/0pxrVeT9fgg?si=QceT6qXorIJlNJaM
+--------
 
 
 
