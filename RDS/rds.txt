@@ -294,7 +294,131 @@ Backtracking & RDS Proxy.. Blue and Green Deployment..
 https://youtu.be/OmwutfPSdd4?si=UIageb2YLK25CWDy
 https://youtu.be/Mko0C7oQQAw?si=yGNO2QeUkuKBja_x
 https://youtu.be/0pxrVeT9fgg?si=QceT6qXorIJlNJaM
---------
+
+
+============================================================================
+
+D: 12/12/2026
+
+A cache is a temporary data storage layer that stores frequently accessed data in memory. 
+- The goal of cache is to serve future requests much faster. 
+- The cache will help to reduce load on our primary database. 
+- The cache helps to deliver requests with low latency. 
+
+How cache works: 
+1. Cache hit : the application checks the cache first for its required information. If it finds the data it returns instantly. 
+2. Cache Miss : if data is not in the cache, the application is redirected to query the primary database. Once the query is complete it stores that result in memory and also responds back to the requester. 
+
+
+Common caching strategies:
+1. Cache-aside : commonly used strategy: the application talks to the cache as well as the database. The application checks the cache first. If the cache misses it queries the database and returns the result. Also update the cache with the result. 
+
+2. Write-through : the application writes data directly to the cache. It won't wait for the first request. This happens synchronously between the application and the database. 
+
+3. Write-behind or write-back : the application writes the data straight into the cache. The cache then updates the primary database synchronously later. 
+
+
+TTL : time to live : For what period will the cache be stored in memory? Or if TTL expires, the cache will be deleted from memory. 
+
+==================
+
+Elasticache : it's a caching service designed for RDS. It can cache database information and we can integrate our application with this cache before directly hitting our application's database to fetch the information. 
+
+1. Redis OSS
+2. Valkey cache - Recommend
+3. Memcached
+
+======================================================
+
+DynamoDB : DynamoDB is a serverless non-relational or NoSQL database service. In DynamoDB data is stored in JSON format as key-value pairs. 
+
+--> single-digit-millisecond performance at any scale. 
+
+
+{
+  "id": 101,
+  "name": "Alex Rivera",
+  "email": "alex.rivera@example.com",
+  "isActive": true,
+  "roles": ["admin", "editor"],
+  "profile": {
+    "department": "Engineering",
+    "location": "Hyderabad"
+  }
+}
+
+Primary Key : it's a unique column in a database table that guarantees every single field is unique.
+
+Rules of Primary key: 
+1. Uniqueness : no two rows in a table can share the same primary key. 
+2. Non-null values : can never be empty. 
+3. Single constraint : one table can have only one primary key. 
+4. Immutability : the value of a primary key should never change once created. 
+
+DynamoDB is very cheap for read operations but costly for write operations. 
+
+--> DynamoDB also has a caching service, DAX (DynamoDB Accelerator)..
+
+=======================
+
+
+OLTP : online transaction processing: mainly focused on operational data.
+Best suitable for 
+- banking transactions
+- online or e-commerce 
+- ATM withdrawals
+
+CRUD : create, Read, Update and Delete.
+
+---
+
+OLAP : online Analytical Processing : Redshift, Databricks, Snowflake 
+Used for analytics and reporting on large datasets, the data can originate from multiple sources. 
+
+- Sales report
+- Trend Analysis
+- BI Dashboards
+
+- Should read a huge amount of historical data. 
+- Should perform complex queries. 
+- Should perform analytics that can help us to take a proper decision. 
+
+
+Redshift : redshift offers OLAP on AWS. It can integrate with other AWS services like RDS, S3, and IAM. 
+- It's AWS's data warehouse solution. Compared to other marketing solutions this costs very very little. 
+
+Leader Node : leader node: It plans the query execution and it is responsible for executing the query and providing the result to the application. 
+
+Compute Node : a compute node is a machine that actually stores all the data. 
+
+WLM : Workload Management : this helps to control how the queries can use the cluster resources so one heavy query doesn't consume all the resources of the cluster. 
+
+Auto WLM : redshift automatically manages the memory and concurrency of connections. 
+Manual WLM : we can define the queries' memory percentage and slots ourselves. 
+
+==============================
+
+DMS : Database Migration Service : we can use this DMS service to perform database migrations. 
+
+- Homogeneous migration : same class of DB source and target migration (Mysql --> Mysql)
+- Heterogeneous migration : Diff class source and target migration (MongoDB --> Postgres) (One additional task involved, We need to use SCT - schema conversion tool)
+
+
+FUll Load : replicate all the existing data one time. 
+CDC - change data capture : ongoing changes will replicate. 
+FUll Load + CDC : one-time full-load data replication plus ongoing data replication happens. 
+
+
+Step 1: Create a DMS instance. 
+Step 2: Create a connection with source DB and target DB. Verify the conntection status.
+
+
+
+
+
+
+
+
 
 
 
