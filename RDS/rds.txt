@@ -411,6 +411,7 @@ FUll Load + CDC : one-time full-load data replication plus ongoing data replicat
 
 Step 1: Create a DMS instance. 
 Step 2: Create a connection with source DB and target DB. Verify the conntection status.
+Step 3 : by using the source endpoint, target endpoint, and DMS cluster, create a DMS migration task. 
 
 
 
