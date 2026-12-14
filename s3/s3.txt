@@ -1,0 +1,150 @@
+
+S3 : Simple Storage Service : 
+Object-based storage: we can store anything here and whatever we store, it is treated as an object. 
+
+object = file
+
+bucket = folder
+- Across globe unique : Global namespace
+- Unique within account (comes with a unique suffix - across globe) - Account Regional namespace - <bucket-name>-<account-id>.ap-south-1-an
+
+bucket name: 
+Min : 3 char
+Max: 63 char
+Should not start with .
+should not end with .
+no ..
+should not resemble IP Address format
+
+--> We have unlimited storage available with S3. 
+
+Minimum one individual object size: 0 bytes. 
+Maximum one individual object size: 50 TB.  (Earlier : 5 TB)
+
+
+Object URL : 
+https://avinash-14122026.s3.ap-south-1.amazonaws.com/mytools.py
+
+Virtual Path: if we don't have a . in the bucket name
+https://<bucketname>.s3.<region-code>.amazonaws.com/<object-name>
+https://<bucketname>.s3.amazonaws.com/<object-name>
+
+Standard URL : https://s3.<region-code>.amazonaws.com/<bucket-name>/<object-code>
+
+
+** We don't recommend making any object or bucket public. 99% of the organisations treat this as a data violation and compliance violation. 
+- Until and unless the project requires you to make the data public, we don't make any data public. 
+
+---
+
+Pre-Sign URL : pre-signed URL works only for a certain period of time. After that the URL expires. 
+
+=================
+
+To make any object public we have three levels. 
+
+- Account-level block public access setting : OFF by default (Entire account level)
+- Bucket-level block public access settings : Sepcific to bucket : On --> OFF
+- Object level : 
+
+step 1 : account level
+step 2 : Block all public access : Turn off
+	(Permissions --> object ownership --> edit --> Enable ACLs)
+step 3 : choose object and make public using ACLs.
+
+---
+Access Pattern : 
+How frequestnly we are accessing our data, 
+WHen we need, how quickly we need the data..
+---
+
+99.99% availability means 52 minutes 36 seconds of downtime. 
+
+---
+
+S3 Storage Classes : 
+
+S3 Standard : designed for frequently accessed data with millisecond access.
+- We can access data without any delays.
+- Data spans across multiple availability zones (>= 3 AZs)
+- 99.99% Availability.. 99.999999999% Durability..
+
+Standard-IA (Infrequently Accessed) : designed to store less frequently accessed data. 
+- We can access data  without any delays.
+- Data spans across multiple availability zones (>= 3 AZs)
+- 99.99% Availability.. 99.999999999% Durability..
+
+OneZone-IA (Infrequently Accessed) : designed to store less frequently accessed data. 
+- We can access data without any delays.
+- Data store only in 1 availability zones (1 AZs)
+- 99.95% Availability.. 99.999999999% Durability..
+
+Glacier Instant Archieve :
+--> Long-lived archive data access once a quarter with instant retrieval in milliseconds. 
+
+Glacier Flexible Retrieval : 
+- Long-lived archive data accessed once a year with Retrieval time 2 to 5 hours. 
+- We cannot access data immediately. 
+- We need to initialise the data restoration to view the object. 
+
+Glacier Deep Archieve : 
+- Long-lived archive data accessed once a year with Retrieval time 12 to 24 hours. 
+- We cannot access data immediately.
+- We need to initialise the data restoration to view the object. 
+
+Data Retrival Options:
+Bulk Retrival : data retried typically within 5 to 12 hours. 
+Standard Retrival : data retried typically within 3 to 5 hours. 
+Expedited Retrival : data retried typically within 1 to 5 minutes, Max obj size is 250 MB. 
+
+
+RRS : reduced redundant storage : "not recommended" as durability is just 99.99% and cost is more than standard. 
+
+Intelligent tiering : we can store data with changing or unknown access patterns. 
+
+
+========================
+
+S3 Pricing : 
+
+- How many API calls are happening on our data? (GET / PUT / DELETE / UPDATE)
+- How much data is being transferred?
+- How much data are you storing S3 in GB or TB per day?
+- What storage class are you using: Standard, IA, Standard, Glacier, or Infrequently Accessed?
+- Are you performing any data retrievals from storage classes?
+
+========================
+
+Versioning : versioning helps to maintain multiple copies of our object within the same bucket. 
+
+- By default versioning will be in a suspended state. 
+- Existing objects won't have any version ID. After enabling versioning all uploads will get a version ID. We cannot manage or edit this ID. 
+
+- If any override happens we can delete one particular version to get our object to a proper state. 
+- If any object is deleted accidentally (Versioning = hide state), we will get a delete marker. Delete the delete marker to get the object back. 
+
+Delete : We will get a delete marker, Delete the delete marker to get the object back.
+Permanently delete : Object is Gone, No way to get the object back.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
