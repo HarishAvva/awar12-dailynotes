@@ -126,12 +126,97 @@ Versioning : versioning helps to maintain multiple copies of our object within t
 Delete : We will get a delete marker, Delete the delete marker to get the object back.
 Permanently delete : Object is Gone, No way to get the object back.
 
+========================================================================
+
+D: 15/12/2026
+
+LifeCycle Configuration Rule on S3 Bucket : 
+
+Problems : automatically we have to transit data from one storage class to another storage class. (standard - 60 days --> IA 90 Days --> Glacier 365 Days --> Delete 3650 Days)
+
+Management --> Lifecycle rules
+
+- This feature helps us to transit data from one storage class to another storage class.
+- This feature also helps us to delete data automatically.
+- We can apply our transitions for a current-version object or a previous-version object.
+- We do have an option to exclude a particular version from transition. (retain)
+
+- There is no possibility for reverse replication, meaning once an object is in Glacier we cannot get it back to Infrequent Access or Standard. 
+
+------------
+
+Replication rules:
+
+SRR : same-region replication: source and destination buckets should be in the same region. 
+CRR : cross-region replication: source and destination bucket should be in different regions. 
+
+Our source bucket and destination bucket should enable versioning. 
+
+If our source bucket already has some existing data, it won't replicate by the replication rule. We have two options to perform this:
+1. Use an AWS Batch job. 
+2. Use AWS S3 CLI with the sync command. (aws s3 sync <source-bucket> <destination-bucket>)
 
 
+aws s3 sync s3://avinash-14122026 s3://avinash-14122026-replica
+
+------------
+
+OBJECT LOCK : 
+
+Store objects using a write-once-read-many (WORM) model to help you prevent objects from being deleted or overwritten for a fixed amount of time or indefinitely. Object Lock works only in versioned buckets.
+
+Governance : Users with specific IAM permissions can overwrite or delete protected object versions during the retention period.
+Compliance : No users can overwrite or delete protected object versions during the retention period.
+
+------------
+
+S3 Events : 
+
+Lambda function : Run a Lambda function script based on S3 events.
+SNS topic : Fanout messages to systems for parallel processing or directly to people.
+SQS queue : Send notifications to an SQS queue to be read by a server.
 
 
+{"Service":"Amazon S3","Event":"s3:TestEvent","Time":"2026-12-15T04:33:46.774Z","Bucket":"avinash-14122026","RequestId":"4BHV44J59MR0J19Y","HostId":"bX6uUd7JNJ9PdvdGNLDu79dyQtlUm0bp1Nftz5rBW6LddFvIg3DOw7mbLrozCxe0vwbTTj6/L3E="}
 
+--------
 
+S3 Global Infrastructure : 
+
+Regions : 
+Availability zone : 
+Edge locations : 
+
+--------
+
+S3 MultiPart Upload : We can upload large objects into an S3 bucket in smaller chunks.
+
+- It has a feature to resume if any particular object part failed.
+- Faster uploads using parallelism.
+- This feature is helpful for large file uploads.
+
+aws s3api create-multipart-upload --bucket avinash --key bigfile.zip
+
+chunk size: 128MB
+
+aws configure set default.multipart_chunksize=128MB
+
+--------
+
+S3 default Performance:
+
+3500 PUT Operations per Second per Prefix
+5500 GET Operations per Second per Prefix
+
+--> Use more prefixes. Every prefix supports 3,500 PUT and 5,500 GET operations. 
+
+- Make sure to add randomness to the object names so we can search easily. 
+
+We always try to add randomness to the object names so the search mechanism works better. 
+
+(year/month/day/hr/random-name)
+
+--------
 
 
 
