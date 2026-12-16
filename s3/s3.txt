@@ -185,7 +185,7 @@ S3 Global Infrastructure :
 
 Regions : 
 Availability zone : 
-Edge locations : 
+Edge locations : --> 700+ Edge locations
 
 --------
 
@@ -216,7 +216,83 @@ We always try to add randomness to the object names so the search mechanism work
 
 (year/month/day/hr/random-name)
 
---------
+================================================================================================
+
+D: 16/12/2026
+
+Static Website : 
+- Content is fixed for everyone.
+- Mostly designed in HTML, CSS, JavaScript.
+- No database or no backend mechanism.
+- Amplify, S3 Static Website
+
+Dynamic Website : 
+- Content can be changed based on user or data. 
+- HTML or CSS, JavaScript or other programming language, plus backend/database 
+- We can use "ec2, LB, Route53, RDS, Lambda, ECS, EKS"
+
+
+- We do not need to maintain any server to host and maintain this website.
+- By default we get S3 performance for our website as well 
+- limitations:
+	- Bucket name should be the same as the domain name.
+	- we cannot integrate with AWS ACM per SSL or TLS so the website will be delivered with the HTTP protocol.
+- We have the CloudFront service to overcome these two limitations. 
+
+------
+
+Cloudfront: it's a CDN service. (Content Delivery Network).. 
+
+TTL : Time to Live
+RTT : Round Trip Time
+
+Invalidation : we can clear cache from the edge location. All new requests will get the data from origin again. 
+
+Origin : where is our actual data hosted or stored? 
+
+GeoRestriction : we can allow for a particular country or we can deny requests to a particular country using the geo restriction feature on a CloudFront distribution. 
+
+-------
+
+Amplify : 
+
+
+https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=about
+
+
+----
+
+Cross-origin resource sharing (CORS) : it's a browser security mechanism that allows or restricts a web page from requesting resources from a different domain. 
+
+
+https://www.youtube.com/watch?v=YrfDLrSVxQ8
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
