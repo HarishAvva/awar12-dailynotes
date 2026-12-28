@@ -1,0 +1,169 @@
+# YAML basics using fruits, building up to a CloudFormation template
+#
+# Rules to remember:
+#   1. Indent with spaces only, never tabs (2 spaces is the usual choice).
+#   2. Put a space after the colon:  "fruit: Apple", not "fruit:Apple".
+#   3. Keys are case-sensitive: "Fruit" and "fruit" are different keys.
+#   4. "#" starts a comment.
+#   5. "---" starts a new YAML document. Each example below is its own document.
+
+---
+# Example 1: Simple key-value pairs
+# In CloudFormation:  Type: AWS::S3::Bucket
+
+fruit: Apple
+colour: Red
+origin: India
+
+---
+# Example 2: Common data types
+
+fruit: Mango              # String: quotes are optional for plain text
+colour: "Yellow"          # String: quotes are needed for special characters such as ": " or " #"
+quantity: 12              # Integer
+price: 49.50              # Float (decimal number)
+in_stock: true            # Boolean: true or false
+discount: null            # Null (no value). CloudFormation does not allow null values
+batch_code: "00123"       # Quoted, so it stays a string and keeps the leading zeros
+harvest_date: "2025-05-10"  # Quoted, so it stays a string and is not read as a date
+
+---
+# Example 3: Multi-line strings
+# In CloudFormation: "|" is commonly used for EC2 UserData scripts
+
+fruit: Banana
+
+# "|" keeps the line breaks (3 lines stay 3 lines)
+steps: |
+  Peel the banana
+  Slice the banana
+  Serve it fresh
+
+# ">" folds the lines into one line, joined by spaces
+description: >
+  Banana is a yellow fruit
+  that is grown in many
+  parts of India.
+
+---
+# Example 4: List, block style (one item per line, each starting with "- ")
+# In CloudFormation: SecurityGroupIds, SubnetIds and Tags are lists
+
+fruits:
+  - Apple
+  - Mango
+  - Banana
+
+---
+# Example 5: List, flow style (written on one line with [ ])
+# "fruits" here is exactly the same list as in Example 4
+# In CloudFormation:  AllowedValues: [t3.micro, t3.small]
+
+fruits: [Apple, Mango, Banana]
+colours: [Red, Yellow, Green]
+origins: [India, Brazil, Ecuador]
+
+---
+# Example 6: Map (dictionary), block style: related keys grouped under one parent
+# In CloudFormation: "Properties:" is a map
+
+apple:
+  colour: Red
+  origin: India
+
+mango:
+  colour: Yellow
+  origin: India
+
+---
+# Example 7: Map, flow style (same data as Example 6, written with { })
+
+apple: {colour: Red, origin: India}
+mango: {colour: Yellow, origin: India}
+
+---
+# Example 8: List of maps
+# Each "-" starts a new item. Keys of the same item must line up.
+# In CloudFormation: Tags use this format (a list of Key and Value pairs)
+
+fruits:
+  - name: Apple
+    colour: Red
+    origin: India
+
+  - name: Kiwi
+    colour: Green
+    origin: New Zealand
+
+  - {name: Orange, colour: Orange, origin: Spain}   # Same structure in flow style
+
+---
+# Example 9: Nested format (maps and lists inside each other)
+# Path to "Alphonso":  fruit_store > fruits > first item > varieties > first item
+
+fruit_store:
+  name: Fresh Fruits
+  location:                                # Map inside a map
+    city: Hyderabad
+    country: India
+  fruits:                                  # List of maps
+    - name: Mango
+      colours: [Yellow, Green]             # Flow list inside a map
+      origin:
+        country: India
+        states: [Andhra Pradesh, Maharashtra]
+      varieties:                           # Block list inside a map
+        - Alphonso
+        - Banganapalli
+    - name: Apple
+      colours: [Red, Green]
+      origin:
+        country: India
+        states: [Himachal Pradesh]
+      varieties:
+        - Royal Delicious
+
+---
+# Example 10: The same YAML concepts in a CloudFormation template
+# This creates one S3 bucket, tagged with the fruit details.
+#
+# To deploy it, copy ONLY this example into its own file (for example, fruit-bucket.yaml).
+# CloudFormation expects one template per file, so do not upload this whole file.
+
+AWSTemplateFormatVersion: "2010-09-09"     # Quoted string. This is a fixed value, not today's date
+Description: Fruit example - creates an S3 bucket with fruit tags
+
+Parameters:                                # Inputs you choose when creating the stack
+  FruitName:                               # Map inside a map
+    Type: String
+    Default: Apple
+    AllowedValues: [Apple, Mango, Banana]  # Flow style list
+
+  FruitColour:
+    Type: String
+    Default: Red
+
+  FruitOrigin:
+    Type: String
+    Default: India
+
+Resources:                                 # The only required section: what AWS should create
+  FruitBucket:                             # Logical ID: your own name for it inside the template
+    Type: AWS::S3::Bucket                  # Format is AWS::Service::Resource
+    Properties:                            # Settings of the resource
+      Tags:                                # List of maps
+        - Key: Fruit
+          Value: !Ref FruitName            # !Ref on a parameter returns its value
+        - Key: Colour
+          Value: !Ref FruitColour
+        - Key: Origin
+          Value: !Ref FruitOrigin
+
+Outputs:                                   # Values shown after the stack is created
+  BucketName:
+    Description: Name of the bucket that was created
+    Value: !Ref FruitBucket                # !Ref on an S3 bucket returns the bucket name
+
+  FruitSummary:
+    Description: Fruit details in one line
+    Value: !Sub "${FruitName} is ${FruitColour} and comes from ${FruitOrigin}"   # !Sub fills in ${ }

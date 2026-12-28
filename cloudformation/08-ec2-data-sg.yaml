@@ -1,0 +1,64 @@
+Parameters:
+
+    Keypair:
+      Type: AWS::EC2::KeyPair::KeyName
+    
+    VpcId:
+      Type: AWS::EC2::VPC::Id
+
+    AvailabiltyZone:
+      Type: String
+      Description: Choose the AZ to launch instance
+      Default: ap-south-1a
+      AllowedValues: 
+        - ap-south-1a
+        - ap-south-1b
+    
+    InstanceType:
+      Type: String
+      Description: Choose your instance type
+      Default: t3.micro
+      AllowedValues: 
+        - t3.micro
+        - m7i-flex.large
+
+Resources:
+
+  MySG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+        GroupDescription: My cft Sg2
+        VpcId: !Ref VpcId
+        GroupName: MycftSg2
+        SecurityGroupIngress:
+            - IpProtocol: tcp
+              FromPort: 22
+              ToPort: 22
+              CidrIp: 0.0.0.0/0
+            - IpProtocol: tcp
+              FromPort: 80
+              ToPort: 80
+              CidrIp: 0.0.0.0/0
+        SecurityGroupEgress:
+            - IpProtocol: tcp
+              FromPort: 80
+              ToPort: 80
+              CidrIp: 0.0.0.0/0           
+
+  MyFirstInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+        ImageId: ami-0960c2f9139091f16
+        InstanceType: !Ref InstanceType
+        KeyName: !Ref Keypair
+        AvailabilityZone: !Ref AvailabiltyZone
+        SecurityGroupIds:
+            - !Ref MySG
+        Tags:
+          - Key: Name
+            Value: My-EC2-Example
+
+Outputs:
+    MyEc2id:
+      Value: !Ref MyFirstInstance
+      Description: My instance created id is

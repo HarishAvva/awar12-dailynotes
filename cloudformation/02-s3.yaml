@@ -1,0 +1,5 @@
+Resources:
+  MyFirstbucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: avinash.cft.29122026

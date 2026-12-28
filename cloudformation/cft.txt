@@ -1,0 +1,8 @@
+IaC : infrastructure as code 
+
+CloudFormation supports two programming languages:
+1. JSON (JavaScript Object Notation) 
+2. YAML (YAML aren't a markup language or yet another markup language) : indentation matters. 
+
+Resources : what do you want to create? You can define here. This is a mandatory option or field for every CloudFormation template. 
+

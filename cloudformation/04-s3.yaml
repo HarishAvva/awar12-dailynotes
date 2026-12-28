@@ -1,0 +1,16 @@
+Parameters:
+  BucketName:
+    Description: Enter the bucket name you would like to create
+    Type: String
+
+Resources:
+  MyFirstbucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+
+Outputs:
+  MyBucketName:
+    Description: We have created this bucket
+    Value: !Ref MyFirstbucket
+  

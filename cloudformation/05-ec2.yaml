@@ -1,0 +1,24 @@
+Parameters:
+    AvailabiltyZone:
+      Type: String
+      Description: Choose the AZ to launch instance
+      Default: ap-south-1a
+    
+    InstanceType:
+      Type: String
+      Description: Choose your instance type
+      Default: t3.micro
+
+Resources:
+  MyFirstInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+        ImageId: ami-0960c2f9139091f16
+        InstanceType: !Ref InstanceType
+        KeyName: awar12-acc2
+        AvailabilityZone: !Ref AvailabiltyZone
+
+Outputs:
+    MyEc2id:
+      Value: !Ref MyFirstInstance
+      Description: My instance created id is
