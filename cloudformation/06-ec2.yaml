@@ -13,6 +13,7 @@ Parameters:
       Default: t3.micro
       AllowedValues: 
         - t3.micro
+        - t3.small
         - m7i-flex.large
 
 Resources:
